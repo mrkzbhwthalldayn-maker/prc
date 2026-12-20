@@ -1,3 +1,4 @@
+
 import { ReactNode } from "react";
 import Image from "next/image";
 import { CustomLink } from "@/components/custom-link";
@@ -5,14 +6,14 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { cn } from "@/lib/utils";
 import LangRenderer from "../../../components/lang";
 
-export default function Layout({
+export default async function Layout({
   children,
   params,
 }: {
   children: ReactNode;
-  params: { lang: string };
+  params: Promise<{ lang: string }>;
 }) {
-  const { lang } = params;
+  const { lang } = await params;
 
   return (
     <main className="md:flex h-screen">
