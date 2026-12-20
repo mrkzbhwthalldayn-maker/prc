@@ -1,3 +1,4 @@
+
 import { ReactNode } from "react";
 import { i18n, Locale } from "@/i18n-config";
 import { Metadata } from "next";
@@ -9,9 +10,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { lang: Locale };
+  params: Promise<{ lang: Locale }>;
 }): Promise<Metadata> {
-  const lang = params.lang;
+  const { lang } = await params;
 
   const data = {
     ar: {
@@ -46,3 +47,4 @@ export default function Layout({
 }) {
   return <>{children}</>;
 }
+
