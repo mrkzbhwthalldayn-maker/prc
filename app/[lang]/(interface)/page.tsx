@@ -417,7 +417,7 @@ export default async function Home({
               </CustomLink>
             </div>
             <ol className="grid gap-4 md:gap-5 phone-only:text-start">
-              {dictionary.goals.map((goal, i) => (
+              {(Array.isArray(dictionary.goals) ? dictionary.goals : []).map((goal, i) => (
                 <AnimatedCard key={i} XorY="x" initialX={i * 5 + 20}>
                   <li
                     className={cn(
