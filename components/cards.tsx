@@ -100,7 +100,7 @@ const Card: React.FC<CardProps> = ({
     <Link
       href={href}
       dir={lang === "en" ? "ltr" : "rtl"}
-      className="max-w-full"
+     className="w-full min-w-0"
     >
       <div className="relative flex flex-col rounded-xl h-full my-6 bg-secondary shadow-sm">
         <div className="relative h-56 m-2.5 overflow-hidden text-foreground rounded-md">
