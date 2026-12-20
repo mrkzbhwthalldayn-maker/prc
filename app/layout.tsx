@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./css/embla.css";
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
 import { cn } from "@/lib/utils";
