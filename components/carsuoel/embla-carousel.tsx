@@ -37,8 +37,10 @@ const EmblaCarousel: React.FC<PropType> = (props) => {
   return (
     <section className="embla">
       <div className="embla__viewport" ref={emblaRef}>
-        <div className="embla__container phone-only:px-4">
-          {children?.map((child, index) => (
+<div
+  className="embla__container phone-only:px-4"
+  style={{ display: "flex", flexDirection: "row" }}
+>          {children?.map((child, index) => (
             <div className="embla__slide" key={index}>
               <div className="min-h-max h-full">{child}</div>
             </div>
