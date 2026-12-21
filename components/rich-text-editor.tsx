@@ -1,19 +1,17 @@
+
 "use client";
-import ImageStyle from "@tiptap/extension-image";
+
+import Image from "@tiptap/extension-image";
 import { EditorProvider, useCurrentEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import Document from "@tiptap/extension-document";
-import Heading from "@tiptap/extension-heading";
-import Paragraph from "@tiptap/extension-paragraph";
-import Text from "@tiptap/extension-text";
 import TextAlign from "@tiptap/extension-text-align";
 import React from "react";
-import Image from "@tiptap/extension-image";
 import Toolbar from "./toolbar";
 import { cn } from "@/lib/utils";
 
 const MenuBar = ({ content }: { content: string }) => {
   const { editor } = useCurrentEditor();
+
   if (!editor) {
     return null;
   }
@@ -22,23 +20,6 @@ const MenuBar = ({ content }: { content: string }) => {
 };
 
 const extensions = [
-  Document,
-  Image,
-  Paragraph,
-  Text,
-  Heading,
-  TextAlign.configure({
-    types: ["heading", "paragraph"],
-    alignments: ["left", "center", "right", "justify"],
-    defaultAlignment: "right",
-  }),
-  ImageStyle.configure({
-    HTMLAttributes: {
-      loading: "lazy",
-      alt: "new image",
-    },
-  }),
-
   StarterKit.configure({
     bulletList: {
       keepMarks: true,
@@ -48,6 +29,19 @@ const extensions = [
       keepMarks: true,
       keepAttributes: false,
     },
+  }),
+
+  Image.configure({
+    HTMLAttributes: {
+      loading: "lazy",
+      alt: "new image",
+    },
+  }),
+
+  TextAlign.configure({
+    types: ["heading", "paragraph"],
+    alignments: ["left", "center", "right", "justify"],
+    defaultAlignment: "right",
   }),
 ];
 
