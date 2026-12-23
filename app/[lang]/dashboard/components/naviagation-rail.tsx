@@ -1,4 +1,6 @@
+
 "use client";
+
 import { Sidebar, Menu, sidebarClasses } from "react-pro-sidebar";
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -32,20 +34,24 @@ const NavigationRailItem = ({
   onClick?: React.MouseEventHandler<HTMLAnchorElement> | undefined;
 }) => {
   const pathname = usePathname();
-  const { lang } = useParams();
+  const { lang } = useParams<{ lang: string }>();
+
+  const localizedHref = `/${lang}${href}`;
+  const isActive =
+    pathname === localizedHref ||
+    pathname.startsWith(`${localizedHref}/`);
 
   return (
     <Link
       aria-label={name}
       onClick={onClick}
       className={cn(
-        "flex justify-between hover:bg-primary/10 px-4 py-2 w-[80%] mx-auto items-center  gap-1 sm:gap-2 ",
+        "flex justify-between hover:bg-primary/10 px-4 py-2 w-[80%] mx-auto items-center gap-1 sm:gap-2",
         "whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
         collapsed && "justify-center w-full rounded-none",
-        pathname === href && "text-primary bg-primary/20",
-        pathname.startsWith(`/${lang}${href}`) && "text-primary bg-primary/20"
+        isActive && "text-primary bg-primary/20"
       )}
-      href={href}
+      href={localizedHref}
     >
       {!collapsed && (
         <div>
@@ -58,6 +64,7 @@ const NavigationRailItem = ({
     </Link>
   );
 };
+
 const NavigationRailHomeItem = ({
   href,
   collapsed,
@@ -72,22 +79,24 @@ const NavigationRailHomeItem = ({
   onClick?: React.MouseEventHandler<HTMLAnchorElement> | undefined;
 }) => {
   const pathname = usePathname();
-  const { lang } = useParams();
+  const { lang } = useParams<{ lang: string }>();
+
+  const localizedHref = `/${lang}${href}`;
+
   return (
     <Link
       onClick={onClick}
       aria-label={name}
       className={cn(
-        "flex justify-between hover:bg-primary/10 px-4 py-2 w-[80%] mx-auto items-center  gap-1 sm:gap-2 ",
+        "flex justify-between hover:bg-primary/10 px-4 py-2 w-[80%] mx-auto items-center gap-1 sm:gap-2",
         "whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
         collapsed && "justify-center w-full rounded-none",
-        `/${lang}${href}` === pathname && "text-primary bg-primary/20"
+        localizedHref === pathname && "text-primary bg-primary/20"
       )}
-      href={href}
+      href={localizedHref}
     >
       {!collapsed && (
         <div>
-          {" "}
           <span>{name}</span>
         </div>
       )}
@@ -100,6 +109,7 @@ const NavigationRailHomeItem = ({
 
 const NavigationRail = () => {
   const [collapsed, setCollapsed] = useState<boolean>(true);
+
   return (
     <Sidebar
       rootStyles={{
@@ -126,6 +136,7 @@ const NavigationRail = () => {
           <FaBars />
         </Button>
       </div>
+
       <Menu>
         <li className="my-2">
           <NavigationRailHomeItem
@@ -135,6 +146,7 @@ const NavigationRail = () => {
             name="لوحة التحكم"
           />
         </li>
+
         <li className="my-2">
           <NavigationRailItem
             collapsed={collapsed}
@@ -143,6 +155,7 @@ const NavigationRail = () => {
             name="الموظفين"
           />
         </li>
+
         <li className="my-2">
           <NavigationRailItem
             collapsed={collapsed}
@@ -151,6 +164,7 @@ const NavigationRail = () => {
             name="المقالات"
           />
         </li>
+
         <li className="my-2">
           <NavigationRailItem
             collapsed={collapsed}
@@ -159,6 +173,7 @@ const NavigationRail = () => {
             name="هيئة التدريس"
           />
         </li>
+
         <li className="my-2">
           <NavigationRailItem
             collapsed={collapsed}
@@ -167,6 +182,7 @@ const NavigationRail = () => {
             name="الرسائل"
           />
         </li>
+
         <li className="my-2">
           <NavigationRailItem
             collapsed={collapsed}
@@ -182,7 +198,9 @@ const NavigationRail = () => {
 
 export const DashboardNavigation = () => {
   const [open, setOpen] = useState(false);
+
   const toggleOpen = () => setOpen(!open);
+
   return (
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger className="block md:hidden">
@@ -190,6 +208,7 @@ export const DashboardNavigation = () => {
           <HiMiniBars2 size={24} />
         </Button>
       </SheetTrigger>
+
       <SheetContent>
         <nav className="w-full mt-10">
           <ul className="flex items-center flex-col h-full text-center justify-center gap-5 w-full">
@@ -211,6 +230,7 @@ export const DashboardNavigation = () => {
                 onClick={toggleOpen}
               />
             </li>
+
             <li className="w-full">
               <NavigationRailItem
                 href="/dashboard/articles"
@@ -219,6 +239,7 @@ export const DashboardNavigation = () => {
                 onClick={toggleOpen}
               />
             </li>
+
             <li className="w-full">
               <NavigationRailItem
                 href="/dashboard/faculty"
@@ -227,6 +248,7 @@ export const DashboardNavigation = () => {
                 onClick={toggleOpen}
               />
             </li>
+
             <li className="w-full">
               <NavigationRailItem
                 href="/dashboard/contact"
@@ -235,6 +257,7 @@ export const DashboardNavigation = () => {
                 name="طلبات المراسلة"
               />
             </li>
+
             <li className="w-full">
               <NavigationRailItem
                 href="/dashboard/regulations"
@@ -245,6 +268,7 @@ export const DashboardNavigation = () => {
             </li>
           </ul>
         </nav>
+
         <div className="flex justify-center items-center flex-col gap-1"></div>
       </SheetContent>
     </Sheet>
@@ -255,6 +279,7 @@ export const DashboardHeader = () => {
   return (
     <header className="w-full phone-only:flex justify-between items-center hidden bg-secondary px-4 py-2">
       <DashboardNavigation />
+
       <div className="flex items-center gap-2">
         <ToggleTheme />
         <Logout>
