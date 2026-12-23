@@ -264,6 +264,12 @@ export default async function Home({
     take: 9,
   });
 
+  // اعرض فقط المقالات التي لها عنوان باللغة المختارة
+  const displayedArticles = articles.filter((article) => {
+    const title = lang === "ar" ? article.title : article.enTitle;
+    return Boolean(title?.trim());
+  });
+
   // await prisma.article.updateMany({
   //   where: {
   //     readTime: undefined,
@@ -365,10 +371,10 @@ export default async function Home({
           <LangRenderer ar="احدث المقالات" en="Latest Articles" />
         </h3>
         <EmblaCarousel
-          slides={Array.from(Array(articles.length).keys())}
+          slides={Array.from(Array(displayedArticles.length).keys())}
           options={OPTIONS}
         >
-          {articles?.map((article, index) => (
+          {displayedArticles.map((article, index) => (
             <Card
               type={article.type}
               lang={lang}
