@@ -30,7 +30,7 @@ const page = async ({
           <BreadcrumbSeparator />
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={`/dashboard`}>لوحة التحكم</Link>
+              <Link href={`/${lang}/dashboard`}>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
