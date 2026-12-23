@@ -2,7 +2,7 @@
 import { toast } from "@/hooks/use-toast";
 import { ReactNode, useActionState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import SubmitButton from "./submit-button";
 
 type Action = (
@@ -31,7 +31,10 @@ const Form = ({
   submit = "تم",
   submitClass,
 }: Props) => {
-  const router = useRouter();
+const router = useRouter();
+const pathname = usePathname();
+const lang = pathname.split("/")[1];
+const localizedReplaceLink = `/${lang}${replaceLink}`;
   const [msg, dispatch, pending] = useActionState(action, { message: "" });
 
   useEffect(() => {
@@ -40,7 +43,7 @@ const Form = ({
     toast({ title: msg.message });
 
     if (msg.message === success) {
-      if (!dontReplace) router.replace(replaceLink);
+      if (!dontReplace) router.replace(localizedReplaceLink);
     }
   }, [msg, success, replaceLink, dontReplace, router]);
 
