@@ -104,8 +104,14 @@ const Card: React.FC<CardProps> = ({
     >
       <div className="relative flex flex-col rounded-xl h-full my-6 bg-secondary shadow-sm">
         <div className="relative h-56 m-2.5 overflow-hidden text-foreground rounded-md">
-          <Image src={imageUrl} alt="card-image" width={1000} height={1000} />
-        </div>
+<Image
+  src={imageUrl}
+  alt="card-image"
+  width={1000}
+  height={1000}
+  unoptimized
+  className="w-full h-full object-cover"
+/>        </div>
         <div className="flex h-1/2 flex-col justify-between">
           {" "}
           <div className="p-4">
