@@ -35,7 +35,7 @@ const router = useRouter();
 const pathname = usePathname();
 const lang = pathname.split("/")[1];
 const localizedReplaceLink = `/${lang}${replaceLink}`;
-  const [msg, dispatch, pending] = useActionState(action, { message: "" });
+const [msg, dispatch, pending] = useActionState(action, { message: "" });
 
   useEffect(() => {
     if (!msg.message) return;
@@ -45,8 +45,7 @@ const localizedReplaceLink = `/${lang}${replaceLink}`;
     if (msg.message === success) {
       if (!dontReplace) router.replace(localizedReplaceLink);
     }
-  }, [msg, success, replaceLink, dontReplace, router]);
-
+    }, [msg, success, localizedReplaceLink, dontReplace, router]);
   return (
     <form action={dispatch} className={cn(className)}>
       {children}
