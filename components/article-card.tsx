@@ -53,13 +53,14 @@ const ArticleCard: React.FC<CardProps> = ({
           href={href}
           className="w-full block overflow-hidden max-w-full h-64 content-center max-h-96"
         >
-          <Image
-            className="rounded-t-lg w-full h-full object-cover"
-            src={src}
-            alt={title ?? "Article Image"}
-            width={1000}
-            height={1000}
-          />
+         <Image
+  className="rounded-t-lg w-full h-full object-cover"
+  src={src}
+  alt={title ?? "Article Image"}
+  width={1000}
+  height={1000}
+  unoptimized
+/>
         </Link>
         <div className="p-5 flex flex-col justify-between flex-1">
           <Link href={href}>
