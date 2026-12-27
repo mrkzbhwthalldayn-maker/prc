@@ -473,57 +473,73 @@ export default async function Home({
       </section>
       <section className="sm:gap-4 gap-10 text-center bg-secondary items-start   px-4 md:px-16 py-10 mb-2">
         <h3 className="font-bold mb-5 text-primary text-3xl phone-only:text-xl">
-          <LangRenderer
-            ar="المحافل العلمية من سنة 2001 إلى سنة 2026"
-            en="Scientific events from 2001 to 2026"
-          />
-        </h3>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 flex-row">
-          <StatiscCard
-            to={dictionary.scientific_events.conferences}
-            ar="المؤتمرات العلمية الدولية."
-            en="International Scientific Conferences."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.workshops}
-            ar="ورش العمل."
-            en="Workshops."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.scientific_seminars}
-            ar="الندوات العلمية."
-            en="Scientific seminars."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.scientific_meetings}
-            ar="الملتقيات العلمية."
-            en="Scientific meetings."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.internal_training_courses}
-            ar="الدورات التدريبية المحلية."
-            en="Local training courses."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.external_training_courses}
-            ar="الدورات التدريبية الخارجية."
-            en="External training courses."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.lectures}
-            ar="المحاضرات"
-            en="Lectures."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.open_days}
-            ar="الأيام المفتوحة."
-            en="Open days."
-          />
-          <StatiscCard
-            to={dictionary.scientific_events.national_and_religious_activities}
-            ar="الأنشطة الوطنية والدينية."
-            en="National and Religious Activities."
-          />
+         
+<LangRenderer
+  ar="المحافل العلمية من سنة 2001 إلى سنة 2026"
+  en="Scientific events from 2001 to 2026"
+/>
+</h3>
+<div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 flex-row">
+  <StatiscCard
+    to={dictionary.scientific_events.conferences}
+    ar="المؤتمرات العلمية الدولية."
+    en="International Scientific Conferences."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.workshops}
+    ar="ورش العمل."
+    en="Workshops."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.scientific_seminars}
+    ar="الندوات العلمية."
+    en="Scientific seminars."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.scientific_meetings}
+    ar="الملتقيات العلمية."
+    en="Scientific meetings."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.internal_training_courses}
+    ar="الدورات التدريبية المحلية."
+    en="Local training courses."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.external_training_courses}
+    ar="الدورات التدريبية الخارجية."
+    en="External training courses."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.lectures}
+    ar="المحاضرات."
+    en="Lectures."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.open_days}
+    ar="الأيام المفتوحة."
+    en="Open days."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.national_and_religious_activities}
+    ar="الأنشطة الوطنية والدينية."
+    en="National and Religious Activities."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.visiting_delegations}
+    ar="الوفود الزائرة."
+    en="Visiting Delegations."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.external_visits}
+    ar="الزيارات الخارجية."
+    en="External Visits."
+  />
+  <StatiscCard
+    to={dictionary.scientific_events.agreements}
+    ar="الاتفاقيات ومذكرات التعاون."
+    en="Agreements and Memoranda of Understanding."
+  />
         </div>
       </section>
       <section id="q&a" className="py-10">
