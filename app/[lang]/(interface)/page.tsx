@@ -540,7 +540,7 @@ export default async function Home({
     ar="الاتفاقيات ومذكرات التعاون."
     en="Agreements and Memoranda of Understanding."
   />
-        </div>
+      </div>
       </section>
       <section id="q&a" className="py-10">
         <h3 className="font-bold text-primary text-3xl mb-5 phone-only:text-xl text-center">
