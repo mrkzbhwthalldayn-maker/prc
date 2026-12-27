@@ -88,14 +88,14 @@
   ],
   "scientific_events": {
     "conferences": 2,
-    "workshops": 51,
+    "workshops": 55,
     "scientific_seminars": 20,
     "scientific_meetings": 2,
     "internal_training_courses": 69,
     "external_training_courses": 10,
-    "lectures": 157,
+    "lectures": 166,
     "open_days": 41,
-    "national_and_religious_activities": 20
+    "national_and_religious_activities": 21
   },
   "labs": [
     {
