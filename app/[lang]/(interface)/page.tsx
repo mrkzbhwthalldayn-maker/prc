@@ -474,8 +474,8 @@ export default async function Home({
       <section className="sm:gap-4 gap-10 text-center bg-secondary items-start   px-4 md:px-16 py-10 mb-2">
         <h3 className="font-bold mb-5 text-primary text-3xl phone-only:text-xl">
           <LangRenderer
-            ar="المحافل العلمية من سنة 2001 إلى سنة 2024"
-            en="Scientific events from 2001 to 2024"
+            ar="المحافل العلمية من سنة 2001 إلى سنة 2026"
+            en="Scientific events from 2001 to 2026"
           />
         </h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 flex-row">
